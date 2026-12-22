@@ -1,228 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campton's World</title>
-    <meta name="description" content="Digital profile and links for Campton's World. Quantum spirituality, the evolution of consciousness, metaphysics, and shamanic wisdom.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<title>Campton's World</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Campton Wilkins: mystic, teacher, artist. Explore the Dimension Viewer, free books, worlds and apps.">
+<link rel="icon" href="img/campton-portrait.webp">
+<meta property="og:title" content="Campton's World">
+<meta property="og:description" content="Mystic, teacher, artist. Explore the Dimension Viewer, free books, worlds and apps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://campton.live/">
+<meta property="og:image" content="https://campton.live/img/campton-portrait.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--mint:#a7f3d0;--soft:#b6bac5;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#050505;color:#f3f4f6;font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:1040px;margin:0 auto;padding:44px 16px 150px}
+h1,h2,p{margin:0}
+.card{background:rgba(20,20,22,.66);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:block}
+.profile{max-width:600px;margin:0 auto;padding:36px 22px 28px;border-radius:24px;text-align:center}
+.profile>img{width:150px;height:150px;margin:0 auto 20px;box-shadow:0 0 30px rgba(255,255,255,.34)}
+h1{font-size:32px;line-height:1.2;font-weight:700}h1 span{color:var(--mint)}
+.handle{display:inline-block;padding:5px 0;font-weight:500}
+.soc{display:flex;justify-content:center;gap:14px;margin:18px 0 22px}
+.soc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);transition:background-color .25s}
+.soc a:hover{background:rgba(255,255,255,.2)}
+.profile .books{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05);color:#c9ccd6;font:inherit;font-size:16px;line-height:1.3;text-align:left;cursor:pointer;transition:border-color .25s}.profile .books:hover{border-color:rgba(167,243,208,.6)}.books img{height:66px;width:auto;flex:none;border-radius:4px}.books span{flex:1;margin-left:8px}.books strong{display:block;color:#fff;font-size:18px;font-weight:600;margin-bottom:2px}.books .arr{color:var(--mint)}
+.lib{margin:0;padding:16px 20px}.lib img{width:150px;height:92px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:13px 0;border-radius:14px;background:rgba(0,0,0,.36)}
+.stats div{display:flex;flex-direction:column-reverse}.stats dd{margin:0;font-size:21px;font-weight:700;line-height:1.3}.stats dt{font-size:14px;color:var(--soft)}
+section{margin-top:64px}
+h2{font-size:26px;font-weight:600;line-height:1.2;margin-bottom:18px}
+.dvhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}.dvhead h2{margin:0 0 4px}.dvhead p{color:var(--soft)}
+.dv{position:relative;height:clamp(380px,52vw,540px);background:#000}
+.dv iframe{width:100%;height:100%;border:0;display:block}
+.dv:not(.full) iframe{pointer-events:none}
+.enter{position:absolute;inset:0;width:100%;border:0;background:none;color:#fff;font:600 17px Outfit,system-ui,sans-serif;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:28px}
+.enter span,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:24px;background:#fff;color:#0a0a0c;font-weight:600}
+.enter span{transition:background-color .25s}.enter:hover span{background:var(--mint)}
+.leave{display:none;position:absolute;top:22px;left:16px;min-height:46px;padding:0 20px;border-radius:23px;border:1px solid rgba(255,255,255,.4);background:#0c0c10;color:#fff;font:500 16px Outfit,system-ui,sans-serif;cursor:pointer}
+.full{position:fixed;inset:0;height:100%;z-index:50;border:0;border-radius:0}.full .enter{display:none}.full .leave{display:block}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.prod{display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.prod:hover{border-color:rgba(255,255,255,.5);transform:translateY(-4px)}
+.pic{display:block;aspect-ratio:16/10;overflow:hidden;background:#000}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.prod:hover .pic img{transform:scale(1.04)}
+.txt{display:flex;flex-direction:column;gap:5px;flex:1;padding:18px 20px 16px}
+.txt strong{font-size:20px;font-weight:600;line-height:1.25}.txt>span{color:#c9ccd6;line-height:1.45}
+.txt em{margin-top:auto;padding-top:10px;font-style:normal;font-weight:500;color:var(--mint);display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.arr{flex:none;transition:transform .25s}a:hover .arr,.books:hover .arr{transform:translateX(4px)}
+.row{display:flex;align-items:center;gap:18px;padding:14px 20px;margin-top:18px;transition:border-color .25s}.row:hover{border-color:rgba(255,255,255,.5)}
+.row img{width:72px;height:56px;object-fit:cover;object-position:50% 40%;border-radius:10px;flex:none}
+.row span{flex:1;color:#c9ccd6;line-height:1.4}.row strong{display:block;color:#fff;font-size:19px;font-weight:600}
+button.prod{padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.covers{display:flex;align-items:center;justify-content:center;gap:22px;background:#0b0d16}.pic.covers img{width:auto;height:78%;border-radius:5px}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+.about{display:grid;grid-template-columns:300px minmax(0,1fr)}.about>img{width:100%;height:100%;object-fit:cover;object-position:78% 40%}.about div{padding:34px clamp(20px,4vw,40px) 18px}.about p{margin-bottom:16px}
+.pay{margin:0 0 10px;padding:0;text-align:left}.pay div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:11px 0;border-top:1px solid var(--line)}.pay dt{color:var(--soft)}.pay dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+footer{text-align:center;color:#c3c7d2;font-size:15px;margin-top:64px}
+.hills{position:absolute;left:0;bottom:0;width:100%;height:190px;pointer-events:none}
+dialog{max-width:430px;width:calc(100% - 32px);background:#141418;color:#f3f4f6;border:1px solid rgba(255,255,255,.24);border-radius:22px;padding:30px 24px 18px;text-align:center}dialog::backdrop{background:rgba(0,0,0,.78)}
+dialog h2{margin-bottom:10px}dialog p{color:#d5d8e0;margin-bottom:20px}dialog .btn{width:100%;margin-bottom:10px;border:0;font-size:17px;font-family:inherit;cursor:pointer}.ghost{background:#25252c;color:#fff}.plain{background:none;color:#fff}
+.wrap{position:relative}
+@media(max-width:820px){.three{--n:1!important}.about{grid-template-columns:minmax(0,1fr)}.about>img{height:340px;object-position:50% 38%}}
+@media(max-width:620px){.lib img{width:96px;height:72px}.books img{height:56px}.two{--n:1!important}section{margin-top:52px}.dv{height:440px}.full{height:100%}}
+h3{margin:0;font-size:22px;font-weight:600;line-height:1.25}
+.conn{position:relative;margin-top:110px;padding-top:84px;display:grid;gap:18px}
+.arc{position:absolute;top:0;left:50%;width:100vw;height:420px;transform:translateX(-50%);overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 25%,transparent);mask:linear-gradient(#000 25%,transparent)}
+.arc::before{content:"";position:absolute;top:26px;left:50%;width:max(1500px,150vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 0,#0d2a2b 0,#070d16 22%,#050505 45%);box-shadow:0 -2px 6px rgba(214,255,238,.75),0 -10px 44px rgba(167,243,208,.42),inset 0 10px 40px rgba(167,243,208,.2)}
+.chead{position:relative;text-align:center;max-width:620px;margin:0 auto 22px}.chead h2{font-size:clamp(32px,5vw,46px);margin-bottom:12px;text-wrap:balance}.chead p{color:#d5d8e0;font-size:18px;text-wrap:balance}
+.conn .card{position:relative;background:rgba(17,18,21,.9)}
+.duo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,52px);align-items:start}
+.now{padding-top:30px}.now ul{list-style:none;margin:14px 0 0;padding:0}.now li+li{border-top:1px solid var(--line)}.now a{display:flex;align-items:center;gap:16px;padding:12px 0;color:#c9ccd6;line-height:1.35}.now img{width:92px;height:62px;flex:none;object-fit:cover;object-position:30% 40%;border-radius:10px;transition:transform .25s}.now strong{display:block;color:#fff;font-size:18px;font-weight:600}.now a:hover strong{color:var(--mint)}.now a:hover img{transform:scale(1.05)}
+.trap{position:absolute;left:-9999px}.fine{font-size:16px;line-height:1.45}
+.btn.mint{background:var(--mint);border:0;font-size:17px;font-family:inherit;cursor:pointer}.btn.mint:hover{background:#d3fbe7}
+.letter{padding:30px clamp(18px,3vw,36px) 22px;scroll-margin-top:20px}.letter h3{margin-bottom:14px}.letter .fine{min-height:24px;margin-top:12px;color:#d5d8e0}.letter .btn{min-width:130px;margin-top:14px}.letter .btn:disabled{opacity:.6;cursor:default}.fine a{color:var(--mint);text-decoration:underline}
+textarea::placeholder{color:#8f95a3;opacity:1}
+textarea{display:block;width:100%;font:18px/1.55 Outfit,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:14px 16px;resize:vertical;margin-bottom:12px}
+textarea:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.ends{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px;margin-top:8px}.ends button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}.ends a,.ends button{padding:12px 0;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.35)}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}.now{padding-top:0}.conn{margin-top:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-    <!-- Background Canvas for Stars -->
-    <canvas id="starsCanvas"></canvas>
-    
-    <!-- Aurora Borealis Elements -->
-    <div class="aurora-container">
-        <div class="aurora aurora-1"></div>
-        <div class="aurora aurora-2"></div>
-        <div class="aurora aurora-3"></div>
-    </div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+<svg class="hills" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200V130L50 165L100 100L150 150L200 70L250 140L300 90L350 130L400 60L450 120L500 40L550 110L600 80L650 130L700 50L750 120L800 70L850 140L900 90L950 160L1000 110V200Z" fill="#0b1226"/><path d="M0 200V170L70 140L130 175L210 130L290 172L380 138L460 178L560 132L650 176L740 140L830 178L920 146L1000 172V200Z" fill="#070b18"/></svg>
+<main>
+<header class="card profile">
+<img src="img/campton-portrait.webp" alt="Pencil portrait of Campton in glasses and a hoodie" width="150" height="150">
+<h1>Campton <span>Wilkins</span></h1>
+<a class="handle" href="https://www.instagram.com/camptons.world/">@camptons.world</a>
+<p>🔮 Mystic, Teacher, Artist<br>🌎 World Saving Initiatives</p>
+<div class="soc"><a href="https://www.instagram.com/camptons.world/" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a><a href="https://www.tiktok.com/@camptons.world" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a><a href="https://youtube.com/c/CamptonWilkins" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div>
+<button class="books" id="books" type="button"><img src="img/spiritual-cannabis.webp" alt=""><img src="img/how-to-upgrade-your-human.webp" alt=""><span><strong>Two free books</strong>Spiritual Cannabis and How to Upgrade Your Human</span><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+<dl class="stats"><div><dt>Followers</dt><dd>87K</dd></div><div><dt>Following</dt><dd>378</dd></div><div><dt>Posts</dt><dd>88</dd></div></dl>
+</header>
 
-    <!-- Earth/Nature Silhouette at the bottom -->
-    <div class="nature-silhouette"></div>
+<section aria-labelledby="dvt">
+<div class="dvhead"><div><h2 id="dvt">Dimension Viewer</h2><p>Journey from the singularity to the source.</p></div></div>
+<div class="card dv" id="dv"><iframe id="dvframe" src="dimension-viewer/index.html" title="Dimension Viewer"></iframe><button class="enter" id="enter" type="button"><span>Enter full screen</span></button><button class="leave" id="leave" type="button">Back to site</button></div>
+</section>
 
-    <main class="content-wrapper">
-        <!-- Profile Section -->
-        <header class="profile-card">
-            <div class="profile-glow"></div>
-            <div class="profile-square-container">
-                <img src="profile_small.webp" alt="Campton Wilkins" class="profile-square-image">
-            </div>
-            
-            <h1 class="profile-name">Campton Wilkins</h1>
-            <a href="https://www.instagram.com/camptons.world/" target="_blank" rel="noopener noreferrer" class="profile-handle">@camptons.world</a>
-            
-            <div class="profile-bio">
-                <p>🔮 Mystic, Teacher, Artist</p>
-                <p>🌎 World Saving Initiatives</p>
-            </div>
-            
-            <div class="social-icons">
-                <a href="https://www.instagram.com/camptons.world/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                </a>
-                <a href="https://tiktok.com/@camptons.world" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="TikTok">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                </a>
-                <a href="https://youtube.com/c/CamptonWilkins" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                </a>
-            </div>
-            
-            <div class="profile-stats">
-                <div class="stat-item">
-                    <span class="stat-value">87K</span>
-                    <span class="stat-label">Followers</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat-item">
-                    <span class="stat-value">378</span>
-                    <span class="stat-label">Following</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat-item">
-                    <span class="stat-value">88</span>
-                    <span class="stat-label">Posts</span>
-                </div>
-            </div>
-            
-            <div class="books-promo">
-                <a href="#" class="books-link" onclick="openBooksModal(event)">
-                    <div class="books-images">
-                        <img src="book1.png" alt="Spiritual Cannabis" class="book-cover">
-                        <img src="book2.png" alt="How to Upgrade Your Human" class="book-cover">
-                    </div>
-                    <span class="books-text">get my books for free!</span>
-                </a>
-            </div>
-        </header>
+<section aria-labelledby="worlds"><h2 id="worlds">Worlds I'm building</h2>
+<div class="grid three" style="--n:3">
+<a class="card prod" href="https://gardenofmanyselves.com"><span class="pic"><img src="img/garden.webp" alt="A campfire circle by a lake under purple and teal northern lights" loading="lazy"></span><span class="txt"><strong>Garden of Many Selves</strong><span>A painted world with twelve places for tending your inner selves. Vision and world by Dani.</span><em>Enter the garden<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></em></span></a>
+<a class="card prod" href="https://worldofideas.earth"><span class="pic"><img src="img/world-of-ideas.webp" alt="World of Ideas home screen with community project cards" loading="lazy" style=object-position:0%></span><span class="txt"><strong>World of Ideas</strong><span>Fix something in your town. Join a cleanup, a club or a small job.</span><em>Find an idea<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></em></span></a>
+<a class="card prod" href="https://microstead.org/"><span class="pic"><img src="img/microstead.webp" alt="Gloved hands setting a young plant into a pot" loading="lazy"></span><span class="txt"><strong>The Microstead Method</strong><span>Sovereign, regenerative communities aligned with natural law.</span><em>See the method<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></em></span></a>
+</div></section>
 
-        <!-- Link Tree Section -->
-        <nav class="link-tree">
-            <!-- Dimension Viewer Widget -->
-            <div class="widget-preview-container" id="dimensionWidgetContainer" style="--delay: 0.1s">
-                <div class="widget-preview-header" onclick="toggleWidgetFullscreen()">
-                    <div class="link-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
-                    </div>
-                    <span class="link-text">Dimension Viewer</span>
-                    <button id="expandWidgetBtn" class="expand-btn" aria-label="Expand">
-                        <svg class="expand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                        <svg class="collapse-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                    </button>
-                </div>
-                <div class="widget-iframe-wrapper">
-                    <iframe id="dimensionIframe" src="dimension-viewer/index.html" frameborder="0"></iframe>
-                    <div class="widget-overlay" id="widgetOverlay" onclick="toggleWidgetFullscreen()">
-                        <span class="overlay-text">Click to Interact Full Screen</span>
-                    </div>
-                </div>
-            </div>
+<section aria-labelledby="apps"><h2 id="apps">Free apps</h2>
+<div class="grid two" style="--n:2">
+<a class="card prod" href="https://lensdesktop.com/"><span class="pic"><img src="img/lens.webp" alt="Lens desktop with its dock, top bar and browser over a dusk wallpaper" loading="lazy"></span><span class="txt"><strong>Lens</strong><span>An open-source desktop for Windows: dock, launcher, browser, music and themes. In beta.</span><em>Try Lens<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></em></span></a>
+<a class="card prod" href="https://tribecode.org"><span class="pic"><img src="img/tribecode.webp" alt="TribeCode chat where friends and their AI agents share updates on a game" loading="lazy" style=object-position:0%></span><span class="txt"><strong>TribeCode</strong><span>Build apps, games and websites with your friends and their AI agents.</span><em>Start a tribe<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></em></span></a>
+</div>
+<a class="card row" href="https://camptonsworld.github.io/mote/"><img src="img/mote.webp" alt="" loading="lazy"><span><strong>Mote</strong>A tiny emoji picker for Windows that opens at your cursor.</span><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</section>
 
-            <!-- Microstead Link -->
-            <a href="https://microstead.org/" target="_blank" rel="noopener noreferrer" class="tree-link microstead-link" style="--delay: 0.2s">
-                <div class="link-banner">
-                    <img src="microstead.webp" alt="Microstead">
-                </div>
-                <div class="link-inner">
-                    <div class="link-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path>
-                        </svg>
-                    </div>
-                    <div class="link-content">
-                        <span class="link-text" style="flex: unset;">Founder of The Microstead Method</span>
-                        <span class="link-excerpt">Building sovereign, regenerative communities aligned with natural law.</span>
-                    </div>
-                    <div class="link-arrow">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
-                    </div>
-                </div>
-            </a>
+<section aria-label="My Library">
+<a class="card row lib" href="library.html"><img src="img/library.webp" alt="" loading="lazy"><span><strong>My Library</strong>A quickstart guide for mastering human consciousness.</span><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</section>
 
-            <!-- Link Template 2 -->
-            <a href="library.html" class="tree-link library-link" style="--delay: 0.3s">
-                <div class="link-banner">
-                    <img src="library-thumb.gif" alt="My Library">
-                </div>
-                <div class="link-inner">
-                    <div class="link-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-                        </svg>
-                    </div>
-                    <span class="link-text">My Library</span>
-                    <div class="link-arrow">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
-                    </div>
-                </div>
-            </a>
+<section class="card about"><img src="img/campton.webp" alt="Campton in a linen shirt, sitting at a white table in a teal room with paintings and plants" loading="lazy"><div><h2>About Campton</h2>
+<p>I grew up in the special needs school system with my single mother. Living with Autism, ADHD, and severe bipolar personality disorder brought unique challenges, and I eventually dropped out of high school and stepped away from the traditional workforce to find my own path.</p>
+<p>I decided to follow my heart and explore a personal spiritual journey. Through the support of plant medicines like cannabis and psilocybin, alongside ancient yogic practices and professional video gaming, I began to find my footing. Sharing what I learned online helped me connect with an amazing audience and build a sense of purpose outside the typical system.</p>
+<p>Today, I'm the founder of The Microstead Method and the author of two books. I spend my time teaching, creating art, and dedicating myself to nature and initiatives that help protect our world.</p>
+</div></section>
+<section class="conn" id="connect" aria-labelledby="connt">
+<div class="arc" aria-hidden="true"></div>
+<div class="chead"><h2 id="connt">Let's make something good</h2><p>I'm looking for kind, capable people: growers, builders, artists, organizers, and anyone with an idea or a bit of land to share.</p></div>
+<div class="duo">
+<div class="now"><h3>What I'm working on</h3><ul><li><a href="https://microstead.org/"><img src="img/microstead.webp" alt="" loading="lazy"><span><strong>The Microstead</strong>Earth homes and free food on shared land</span></a></li><li><a href="https://worldofideas.earth"><img src="img/world-of-ideas.webp" alt="" loading="lazy"><span><strong>World of Ideas</strong>Neighbors fixing things in their town</span></a></li><li><a href="https://gardenofmanyselves.com"><img src="img/garden.webp" alt="" loading="lazy"><span><strong>Garden of Many Selves</strong>A painted world, made with Dani</span></a></li><li><a href="https://tribecode.org"><img src="img/tribecode.webp" alt="" loading="lazy"><span><strong>TribeCode</strong>Friends and their AI agents, building together</span></a></li><li><a href="https://lensdesktop.com/"><img src="img/lens.webp" alt="" loading="lazy"><span><strong>Lens</strong>A calmer desktop for Windows</span></a></li><li><a href="#dv"><img src="img/x-viewer.webp" alt="" loading="lazy"><span><strong>Dimension Viewer</strong>A 3D journey through consciousness</span></a></li></ul></div>
+<form class="card letter" id="letter" novalidate>
+<h3><label for="lmore">Write to me</label></h3>
+<textarea id="lmore" name="more" rows="8" maxlength="4000" placeholder="Your message, and how to reach you" required></textarea>
+<div class="trap" aria-hidden="true"><label>Website <input id="lweb" name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn mint" id="lsend" type="submit">Send</button>
+<p class="fine" id="lsay" role="status"></p>
+</form>
+</div>
+<div class="ends"><a href="https://discord.gg/a4Z4cvj">Discord</a><a href="https://www.instagram.com/camptons.world/">Instagram</a><button type="button" id="help">Support my work</button></div>
+</section>
+<footer>Campton's World. The Living Cosmos.</footer>
+</main>
+</div>
+<dialog id="give" aria-labelledby="givet"><h2 id="givet">Support my work</h2><p>Thank you. Every bit helps me keep going.</p><dl class="pay"><div><dt>Zelle</dt><dd>campwilkins@gmail.com</dd></div><div><dt>CashApp</dt><dd>$CamptonsWorld</dd></div><div><dt>Venmo</dt><dd>@Campton (7176)</dd></div></dl><button class="btn plain" id="giveshut" type="button">Close</button></dialog>
+<dialog id="gift" aria-labelledby="giftt"><h2 id="giftt">A Gift For You</h2><p>These books are completely free. If you feel called to support my life, projects, and missions, your donations mean the world to me and help me continue this work.</p><a class="btn" href="https://drive.google.com/drive/folders/1zBUmLrd6HmqNtmoi-Z7wh2c2ZPCaaduR">Continue to books</a><button class="btn ghost" id="donate" type="button">Donate to support</button><button class="btn plain" id="shut" type="button">Close</button></dialog>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-            <!-- Link Template 3 -->
-            <a href="https://www.tiktok.com/@camptons.world" target="_blank" rel="noopener noreferrer" class="tree-link" style="--delay: 0.4s">
-                <div class="link-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                </div>
-                <span class="link-text">Watch on TikTok</span>
-                <div class="link-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </div>
-            </a>
-        </nav>
-        
-        <!-- About Campton Section -->
-        <section class="about-card glass-card" style="--delay: 0.5s">
-            <div class="about-image-wrapper">
-                <img src="about-campton.jpg" alt="Campton" class="about-image">
-            </div>
-            <div class="about-content">
-                <h2>About Campton</h2>
-                <p>I grew up in the special needs school system with my single mother. Living with Autism, ADHD, and severe bipolar personality disorder brought unique challenges, and I eventually dropped out of high school and stepped away from the traditional workforce to find my own path.</p>
-                <p>I decided to follow my heart and explore a personal spiritual journey. Through the support of plant medicines like cannabis and psilocybin, alongside ancient yogic practices and professional video gaming, I began to find my footing. Sharing what I learned online helped me connect with an amazing audience and build a sense of purpose outside the typical system.</p>
-                <p>Today, I'm the founder of The Microstead Method and the author of two books. I spend my time teaching, creating art, and dedicating myself to nature and initiatives that help protect our world.</p>
-            </div>
-        </section>
+// Dimension Viewer: the preview fills the window when entered.
+const dv = $('dv'), frame = $('dvframe');
+const full = (on) => {
+  dv.classList.toggle('full', on);
+  document.documentElement.style.overflow = on ? 'hidden' : '';
+  if (on) frame.focus(); else if (last) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+  if (!on) $('enter').focus({ preventScroll: true });
+};
+$('enter').onclick = () => full(true);
+$('leave').onclick = () => full(false);
+const esc = (e) => { if (e.key === 'Escape' && dv.classList.contains('full')) full(false); };
+addEventListener('keydown', esc);
+const hook = () => { try { frame.contentWindow.addEventListener('keydown', esc); } catch (e) {} };
+frame.addEventListener('load', hook); hook();
 
-        <!-- Donate Section -->
-        <div class="donate-wrapper" style="--delay: 0.6s">
-            <details class="donate-details">
-                <summary class="donate-btn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="heart-icon"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                    <span>Support My Life & Missions</span>
-                </summary>
-                <div class="donate-content">
-                    <div class="donate-option">
-                        <span class="donate-label">Zelle</span>
-                        <span class="donate-value">campwilkins@gmail.com</span>
-                    </div>
-                    <div class="donate-option">
-                        <span class="donate-label">CashApp</span>
-                        <span class="donate-value">$CamptonsWorld</span>
-                    </div>
-                    <div class="donate-option">
-                        <span class="donate-label">Venmo</span>
-                        <span class="donate-value">@Campton <span class="donate-sub">(7176)</span></span>
-                    </div>
-                </div>
-            </details>
-        </div>
+// Books pop-up
+$('books').onclick = () => $('gift').showModal();
+$('shut').onclick = () => $('gift').close();
+$('donate').onclick = () => { $('gift').close(); $('give').showModal(); };
 
-        <footer class="footer">
-            <p>&copy; <script>document.write(new Date().getFullYear())</script> Campton's World. The Living Cosmos.</p>
-        </footer>
-    </main>
+// Contact form. LETTERS is the address of the letterbox server (see backend/README.md).
+const LETTERS = '';
+const mailbox = (async () => { try { return !LETTERS && window.claude ? await claude.use('db') : null; } catch (e) { return null; } })();
+const say = (text, mail) => {
+  $('lsay').textContent = text;
+  if (mail) { const a = document.createElement('a'); a.textContent = 'Send it by email instead.'; a.href = 'mailto:campwilkins@gmail.com?subject=Hello&body=' + encodeURIComponent(mail); $('lsay').append(' ', a); }
+};
+$('letter').onsubmit = async (e) => {
+  e.preventDefault();
+  const more = $('lmore').value.trim();
+  if (!more) { $('lmore').focus(); say('Write a message first.'); return; }
+  if (!LETTERS && !window.claude) {
+    location.href = 'mailto:campwilkins@gmail.com?subject=Hello&body=' + encodeURIComponent(more);
+    say('Opening your email so you can send it. If nothing opens, write to campwilkins@gmail.com.'); return;
+  }
+  $('lsend').disabled = true; say('Sending…');
+  try {
+    if (LETTERS) {
+      const r = await fetch(LETTERS + '/letters', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ more, website: $('lweb').value }), signal: AbortSignal.timeout(15000) });
+      if (!r.ok) throw new Error(r.status);
+    } else {
+      const db = await Promise.race([mailbox, new Promise((ok) => setTimeout(ok, 10000))]);
+      if (!db) throw new Error('no mailbox');
+      await db.doc('letters/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8)).set({ more, at: new Date().toISOString() });
+    }
+    $('letter').reset(); say('Sent. Thank you.');
+  } catch (err) { say("That didn't send.", more); }
+  $('lsend').disabled = false;
+};
+$('help').onclick = () => $('give').showModal();
+$('giveshut').onclick = () => $('give').close();
 
-    <!-- Books Promo Modal -->
-    <div id="booksModal" class="modal-overlay">
-        <div class="modal-box glass-card">
-            <button class="modal-close" onclick="closeBooksModal()" aria-label="Close">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-            <div class="modal-body">
-                <h3 class="modal-title">A Gift For You</h3>
-                <p class="modal-text">These books are completely free. If you feel called to support my life, projects, and missions, your donations mean the world to me and help me continue this work.</p>
-                <div class="modal-actions">
-                    <button class="btn-primary" onclick="triggerDonate()">Donate to Support</button>
-                    <a href="https://drive.google.com/drive/u/0/folders/1zBUmLrd6HmqNtmoi-Z7wh2c2ZPCaaduR" target="_blank" rel="noopener noreferrer" class="btn-secondary" onclick="closeBooksModal()">Continue to Books</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+// Stars: slow drift, a little parallax, and a soft nudge away from the pointer.
+const sky = $('sky'), g = sky.getContext('2d');
+let w, h, stars = [], px = -999, py = -999, mx = 0, my = 0, ox = 0, oy = 0, last = 0, raf = 0;
+const size = () => {
+  const k = Math.min(2, devicePixelRatio || 1);
+  w = sky.clientWidth; h = sky.clientHeight; sky.width = w * k; sky.height = h * k; g.setTransform(k, 0, 0, k, 0, 0);
+  const r = Math.random, n = Math.min(520, Math.max(170, Math.round(w * h / 3000)));
+  stars = Array.from({ length: n }, () => { const big = r() > .9; return { x: r() * w, y: r() * h, r: big ? 1.3 + r() * .6 : .5 + r() * .7, z: big ? 14 : 3 + r() * 6, vx: (r() - .5) * 3, vy: (r() - .5) * 3, a: .35 + r() * .6, p: r() * 6.3, dx: 0, dy: 0 }; });
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(draw);
+};
+const draw = (now) => {
+  const calm = still.matches, dt = Math.min(.05, (now - last) / 1000), t = calm ? 0 : now / 1000; last = now;
+  ox += (mx - ox) * .04; oy += (my - oy) * .04;
+  g.globalAlpha = 1; g.clearRect(0, 0, w, h);
+  const R = Math.max(w, h) * .45;
+  for (const [x, y, c] of [[.2, .2, '200,215,255,.09'], [.86, .45, '167,243,208,.06'], [.4, .95, '255,255,255,.06']]) {
+    const cx = w * (x + .05 * Math.sin(t * .1 + x * 9)), cy = h * (y + .05 * Math.cos(t * .09 + y * 9)), q = g.createRadialGradient(cx, cy, 0, cx, cy, R);
+    q.addColorStop(0, 'rgba(' + c + ')'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h);
+  }
+  g.fillStyle = '#fff';
+  for (const s of stars) {
+    if (!calm) {
+      s.x = (s.x + s.vx * dt + w) % w; s.y = (s.y + s.vy * dt + h) % h;
+      const ax = s.x - px, ay = s.y - py, d = Math.hypot(ax, ay) || 1, f = d < 130 ? (1 - d / 130) * 12 : 0;
+      s.dx += (ax / d * f - s.dx) * .06; s.dy += (ay / d * f - s.dy) * .06;
+    }
+    g.globalAlpha = s.a * (.78 + .22 * Math.sin(t * 1.2 + s.p));
+    g.beginPath(); g.arc(s.x + s.dx - ox * s.z, s.y + s.dy - oy * s.z, s.r, 0, 6.3); g.fill();
+  }
+  if (!calm && !dv.classList.contains('full')) raf = requestAnimationFrame(draw);
+};
+addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; px = e.clientX; py = e.clientY; mx = px / innerWidth - .5; my = py / innerHeight - .5; });
+document.documentElement.addEventListener('pointerleave', () => { px = py = -999; mx = my = 0; });
+still.addEventListener('change', size);
+const skyWatch = new ResizeObserver(size); skyWatch.observe(sky);
+}
+</script>
 </body>
 </html>
